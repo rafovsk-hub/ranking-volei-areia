@@ -1,0 +1,12 @@
+{
+  "name": "Ranking de Vôlei de Areia",
+  "short_name": "Ranking Vôlei",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07182e",
+  "theme_color": "#07182e",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

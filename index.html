@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ranking de Vôlei de Areia</title>
+<meta name="theme-color" content="#07182e">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#07182e;--navy2:#0b2547;--orange:#ff7a1a;--cyan:#19c2e6;--sand:#f2c879;--bg:#f4f7fb;--card:#fff;--text:#10233c;--muted:#64748b;--line:#e2e8f0;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--r:8px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:15px}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px 92px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(7,24,46,.96);color:#fff;backdrop-filter:blur(8px)}
+.top-in{max-width:1080px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;flex:none}.brand{font-weight:800;letter-spacing:.02em;line-height:1.05}.brand small{display:block;color:var(--cyan);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.14em}
+.top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.top nav button{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:6px;padding:7px 11px;cursor:pointer;font-weight:600;font-size:13px}
+.top nav button.on{background:var(--orange);border-color:var(--orange)}
+.hero{margin:14px 0;border-radius:10px;overflow:hidden;color:#fff;background:radial-gradient(900px 420px at 85% -10%,rgba(25,194,230,.55),transparent 60%),radial-gradient(700px 380px at 0% 110%,rgba(255,122,26,.65),transparent 55%),linear-gradient(135deg,var(--navy),var(--navy2) 60%,#123a6b);padding:34px 22px 26px;position:relative}
+.hero h1{margin:0 0 8px;font-size:clamp(30px,6vw,52px);line-height:1.02;font-weight:900;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{margin:0;max-width:560px;color:#dbeafe}
+.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:5px 10px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.08)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(7,24,46,.05)}
+.card h2{margin:0 0 4px;font-size:19px}.card h3{margin:14px 0 6px;font-size:15px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 10px}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}
+.btn{background:var(--orange);color:#fff;border:0;border-radius:6px;padding:10px 16px;font-weight:800;cursor:pointer}
+.btn:active{transform:translateY(1px)}.btn.sec{background:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.sm{padding:6px 10px;font-size:13px}.btn.danger{background:var(--bad)}.btn.ok{background:var(--ok)}
+.btn:disabled{opacity:.55;cursor:default}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--text)}
+label{font-size:12.5px;font-weight:700;color:var(--muted);display:block;margin:0 0 4px}
+.grid{display:grid;gap:10px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}.top nav button{padding:6px 8px;font-size:12px}.brand{font-size:14px}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;padding:8px 6px;border-bottom:2px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.leader td{background:#fff7ed;font-weight:700}
+.pos{font-weight:900;color:var(--navy);width:34px}.pts{font-weight:900;color:var(--orange);font-size:16px;text-align:right}
+.badge{display:inline-block;border-radius:5px;padding:2px 8px;font-size:11.5px;font-weight:800;background:#e0f2fe;color:#0369a1}
+.badge.ok{background:#dcfce7;color:#166534}.badge.warn{background:#fef3c7;color:#92400e}.badge.bad{background:#fee2e2;color:#991b1b}.badge.gold{background:#fef9c3;color:#854d0e}
+.empty{border:1.5px dashed var(--line);border-radius:var(--r);padding:22px 14px;text-align:center;color:var(--muted)}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin-top:12px}
+.pod{border-radius:8px 8px 0 0;text-align:center;padding:14px 8px 10px;color:#fff;background:linear-gradient(180deg,#334155,#1e293b)}
+.pod.p1{background:linear-gradient(180deg,#f59e0b,#b45309);padding-top:26px}.pod.p2{background:linear-gradient(180deg,#94a3b8,#64748b);padding-top:18px}.pod.p3{background:linear-gradient(180deg,#d97706,#92400e)}
+.pod .medal{font-size:26px}.pod .nm{font-weight:900;word-break:break-word}.pod .pt{opacity:.9;font-size:13px}
+.count{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.count div{background:var(--navy);color:#fff;border-radius:6px;padding:8px 12px;text-align:center;min-width:70px}
+.count b{display:block;font-size:20px}.count span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--cyan)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 12px;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.view{display:none}.view.on{display:block}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:var(--navy);color:#fff;border-radius:8px;padding:12px 16px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none;max-width:92vw;text-align:center}
+.toast.err{background:var(--bad)}
+.game{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin:8px 0}
+.game .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.game .team{font-weight:700}.game .team.r{text-align:right}
+.score{display:flex;gap:6px;align-items:center}.score input{width:58px;text-align:center;padding:8px 4px;font-weight:900}
+.stat{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--r);padding:14px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--sand)}.stat span{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:#bfdbfe}
+.list-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.list-item:last-child{border-bottom:0}
+.small{font-size:12.5px;color:var(--muted)}
+footer{color:var(--muted);text-align:center;font-size:12.5px;padding:20px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<img class="logo" src="/icons/icon.svg" alt="">
+<div class="brand">Ranking<small>Vôlei de Areia</small></div>
+<nav id="mainNav">
+<button data-view="home" class="on">Início</button>
+<button data-view="ranking">Ranking</button>
+<button data-view="meus">Meus pontos</button>
+<button data-view="premios">Prêmios</button>
+<button data-view="painel">Painel</button>
+</nav></div></header>
+
+<main class="wrap">
+<!-- HOME -->
+<section class="view on" id="view-home">
+  <div class="hero">
+    <h1>Quem manda<br>na <em>areia?</em></h1>
+    <p>Ranking individual do mês: todo mundo joga com todo mundo, cada ponto conta pra você — e no fim do mês, quem somar mais leva o prêmio.</p>
+    <div class="chips"><span class="chip" id="chipMes">—</span><span class="chip" id="chipJogadores">0 jogadores</span><span class="chip" id="chipEtapas">0 etapas no mês</span></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><div class="grow"><h2>Jogadores &amp; pontuação</h2><p class="sub" id="cardSub">Pontuação individual do mês</p></div>
+    <button class="btn ghost sm" onclick="showView('ranking')">Ranking completo</button></div>
+    <div id="homePlayers"></div>
+    <div id="homeMore" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card" id="nextEtapaCard"></div>
+
+  <div class="card">
+    <h2>Pódio do mês</h2><p class="sub">Os três primeiros da pontuação individual</p>
+    <div id="podium"></div>
+  </div>
+</section>
+
+<!-- RANKING -->
+<section class="view" id="view-ranking">
+  <div class="card">
+    <div class="row"><div class="grow"><h2>Ranking do mês</h2><p class="sub">Pontos individuais somados nos jogos das etapas do mês. Desempate: vitórias e saldo.</p></div>
+    <input type="month" id="monthPick" style="width:170px" onchange="setMonth(this.value)"></div>
+    <div id="rankingTable"></div>
+  </div>
+</section>
+
+<!-- MEUS PONTOS -->
+<section class="view" id="view-meus">
+  <div class="card">
+    <h2>Meus pontos</h2><p class="sub">Busque seu nome para ver sua posição, pontos e histórico.</p>
+    <div class="grid g2">
+      <div><label>Seu nome</label><input id="mySearch" list="playerNames" placeholder="Digite seu nome…" oninput="renderMyPoints()"><datalist id="playerNames"></datalist></div>
+      <div><label>Ou selecione</label><select id="mySelect" onchange="document.getElementById('mySearch').value=this.value;renderMyPoints()"><option value="">— selecionar jogador —</option></select></div>
+    </div>
+    <div id="myPoints" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- PREMIOS -->
+<section class="view" id="view-premios">
+  <div class="card"><h2>Prêmios do mês</h2><p class="sub" id="prizeSub"></p><div id="prizesNow"></div></div>
+  <div class="card"><h2>Hall dos campeões</h2><p class="sub">Quem já levou prêmio nos meses anteriores</p><div id="champions"></div></div>
+</section>
+
+<!-- PAINEL -->
+<section class="view" id="view-painel">
+  <div class="card" id="loginCard">
+    <h2>Painel do organizador</h2><p class="sub">Acesso restrito ao organizador. Não há cadastro público.</p>
+    <form id="loginForm" class="grid" style="max-width:420px">
+      <div><label>E-mail</label><input type="email" id="loginEmail" required autocomplete="username"></div>
+      <div><label>Senha</label><input type="password" id="loginPass" required autocomplete="current-password"></div>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </div>
+  <div id="adminArea" style="display:none">
+    <div class="card"><div class="row"><div class="grow"><h2>Painel do organizador</h2><p class="sub" id="adminWho"></p></div>
+      <button class="btn ghost sm" onclick="showView('home')">Ver como jogador</button>
+      <button class="btn sec sm" onclick="logout()">Sair</button></div>
+      <div class="tabs" id="adminTabs">
+        <button data-atab="jogadores" class="on">Jogadores</button>
+        <button data-atab="etapas">Etapas</button>
+        <button data-atab="inscricoes">Inscrições</button>
+        <button data-atab="jogos">Jogos</button>
+        <button data-atab="premios">Prêmios</button>
+      </div>
+      <div id="adminBody"></div>
+    </div>
+  </div>
+</section>
+<footer>Ranking de Vôlei de Areia · pontuação individual · todos contra todos</footer>
+</main>
+<div class="toast" id="toast"></div>
+<button id="installBtn" class="btn" style="display:none;position:fixed;right:14px;bottom:14px;z-index:60">Instalar aplicativo</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = 'https://yeoatmmphntltecdaesv.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_P3ZG9Z37kdIumY2pxsz6aw_gVXKfvba';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = v => Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const fmtDate = d => { if(!d) return '—'; const [y,m,dd]=String(d).slice(0,10).split('-'); return `${dd}/${m}/${y}`; };
+const monthName = ym => { const [y,m]=ym.split('-'); return new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}); };
+let toastTimer;
+function toast(msg, err){ const t=$('toast'); t.textContent=msg; t.className='toast'+(err?' err':''); t.style.display='block'; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.style.display='none',4200); }
+
+let state = { jogadores:[], etapas:[], inscricoes:[], jogos:[], premios:[], session:null, adminJogadores:[], adminInscricoes:[] };
+let currentMonth = new Date().toISOString().slice(0,7);
+let adminTab = 'jogadores', adminEtapaId = '', showAllHome = false;
+
+function showView(v){
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on', s.id==='view-'+v));
+  document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('on', b.dataset.view===v));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('#mainNav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function setMonth(v){ if(v){ currentMonth=v; renderAll(); } }
+
+/* ---------- dados públicos: NUNCA selecionar whatsapp nem pago ---------- */
+async function loadPublic(){
+  const [j,e,i,g,p] = await Promise.all([
+    db.from('jogadores').select('id,nome,apelido,nivel,ativo').eq('ativo',true).order('nome'),
+    db.from('etapas').select('id,data,titulo,vagas,valor,status').order('data'),
+    db.from('inscricoes').select('id,etapa_id,jogador_id,status'),
+    db.from('jogos').select('id,etapa_id,jogador1_id,jogador2_id,adversario1_id,adversario2_id,pontos_dupla,pontos_adversario'),
+    db.from('premios').select('id,mes,posicao,descricao,jogador_id').order('mes',{ascending:false}).order('posicao')
+  ]);
+  for (const r of [j,e,i,g,p]) if (r.error) { console.error(r.error); }
+  state.jogadores=j.data||[]; state.etapas=e.data||[]; state.inscricoes=i.data||[]; state.jogos=g.data||[]; state.premios=p.data||[];
+}
+const playerName = id => { const p=state.jogadores.find(x=>x.id===id) || state.adminJogadores.find(x=>x.id===id); return p ? (p.apelido||p.nome) : 'Jogador'; };
+const etapaOf = id => state.etapas.find(e=>e.id===id);
+
+function rankingFor(ym){
+  const etapaIds = new Set(state.etapas.filter(e=>String(e.data).slice(0,7)===ym).map(e=>e.id));
+  const map = new Map();
+  const ensure = id => { if(!map.has(id)) map.set(id,{id,pontos:0,vitorias:0,derrotas:0,jogos:0,saldo:0}); return map.get(id); };
+  state.jogadores.forEach(p=>ensure(p.id));
+  for (const g of state.jogos){
+    if(!etapaIds.has(g.etapa_id) || g.pontos_dupla==null || g.pontos_adversario==null) continue;
+    const a=[g.jogador1_id,g.jogador2_id], b=[g.adversario1_id,g.adversario2_id];
+    a.forEach(id=>{ if(!id) return; const s=ensure(id); s.pontos+=g.pontos_dupla; s.saldo+=g.pontos_dupla-g.pontos_adversario; s.jogos++; if(g.pontos_dupla>g.pontos_adversario)s.vitorias++; else if(g.pontos_dupla<g.pontos_adversario)s.derrotas++; });
+    b.forEach(id=>{ if(!id) return; const s=ensure(id); s.pontos+=g.pontos_adversario; s.saldo+=g.pontos_adversario-g.pontos_dupla; s.jogos++; if(g.pontos_adversario>g.pontos_dupla)s.vitorias++; else if(g.pontos_adversario<g.pontos_dupla)s.derrotas++; });
+  }
+  return [...map.values()].sort((x,y)=> y.pontos-x.pontos || y.vitorias-x.vitorias || y.saldo-x.saldo || playerName(x.id).localeCompare(playerName(y.id)));
+}
+const emptyBox = msg => `<div class="empty">${msg}</div>`;
+
+function renderHome(){
+  const rank = rankingFor(currentMonth);
+  $('chipMes').textContent = monthName(currentMonth);
+  $('chipJogadores').textContent = state.jogadores.length + ' jogadores';
+  $('chipEtapas').textContent = state.etapas.filter(e=>String(e.data).slice(0,7)===currentMonth).length + ' etapas no mês';
+  $('cardSub').textContent = 'Pontuação individual de ' + monthName(currentMonth);
+  if(!state.jogadores.length){
+    $('homePlayers').innerHTML = emptyBox('Ainda não há jogadores cadastrados.<br>Faça sua pré-inscrição na próxima etapa abaixo.');
+    $('homeMore').innerHTML='';
+  } else {
+    const list = showAllHome ? rank : rank.slice(0,10);
+    $('homePlayers').innerHTML = `<table><thead><tr><th>#</th><th>Jogador</th><th>V–D</th><th style="text-align:right">Pontos</th></tr></thead><tbody>` +
+      list.map((s,i)=>`<tr class="${i===0&&s.pontos>0?'leader':''}"><td class="pos">${i+1}º</td><td><a href="#" onclick="openPlayer('${esc(playerName(s.id))}');return false" style="color:inherit;text-decoration:none;font-weight:700">${esc(playerName(s.id))}</a>${i===0&&s.pontos>0?' <span class="badge gold">líder</span>':''}</td><td>${s.vitorias}–${s.derrotas}</td><td class="pts">${s.pontos}</td></tr>`).join('') + '</tbody></table>';
+    $('homeMore').innerHTML = rank.length>10 ? `<button class="btn ghost sm" onclick="showAllHome=!showAllHome;renderHome()">${showAllHome?'Mostrar menos':'Ver todos os '+rank.length+' jogadores'}</button>` : '';
+  }
+  renderNextEtapa();
+  const top = rank.filter(s=>s.pontos>0).slice(0,3);
+  if(!top.length){ $('podium').innerHTML = emptyBox('O pódio aparece quando os primeiros jogos do mês forem lançados.'); }
+  else {
+    const order=[top[1],top[0],top[2]], cls=['p2','p1','p3'], medal=['🥈','🥇','🥉'], place=['2º','1º','3º'];
+    $('podium').innerHTML = '<div class="podium">' + order.map((s,i)=> s
+      ? `<div class="pod ${cls[i]}"><div class="medal">${medal[i]}</div><div class="nm">${esc(playerName(s.id))}</div><div class="pt">${place[i]} · ${s.pontos} pts</div></div>`
+      : `<div class="pod ${cls[i]}" style="opacity:.35"><div class="medal">${medal[i]}</div><div class="nm">—</div><div class="pt">${place[i]}</div></div>`).join('') + '</div>';
+  }
+}
+function openPlayer(name){ $('mySearch').value=name; renderMyPoints(); showView('meus'); }
+
+function nextEtapa(){
+  const today = new Date().toISOString().slice(0,10);
+  return state.etapas.filter(e=>e.status==='aberta' && String(e.data).slice(0,10)>=today).sort((a,b)=>String(a.data).localeCompare(String(b.data)))[0] || null;
+}
+function renderNextEtapa(){
+  const e = nextEtapa(), box = $('nextEtapaCard');
+  if(!e){ box.innerHTML = `<h2>Próxima etapa</h2><p class="sub">Pré-inscrição para o dia da etapa</p>` + emptyBox('Nenhuma etapa aberta no momento.<br>Assim que o organizador agendar o próximo dia, a pré-inscrição abre aqui.'); return; }
+  const inscritos = state.inscricoes.filter(i=>i.etapa_id===e.id && i.status!=='cancelada').length;
+  const dias = Math.ceil((new Date(String(e.data).slice(0,10)+'T12:00:00') - new Date())/86400000);
+  const vagasRestam = Math.max(0,(e.vagas||0)-inscritos);
+  box.innerHTML = `
+    <h2>Próxima etapa${e.titulo?' · '+esc(e.titulo):''}</h2>
+    <p class="sub">${fmtDate(e.data)} · ${e.valor>0?money(e.valor):'valor a confirmar'} · ${inscritos}/${e.vagas||0} pré-inscritos${vagasRestam===0?' · <b>lotado — entra na lista de espera</b>':''}</p>
+    <div class="count"><div><b>${Math.max(0,dias)}</b><span>${dias===1?'dia':'dias'}</span></div><div><b>${vagasRestam}</b><span>vagas</span></div><div><b>${inscritos}</b><span>inscritos</span></div></div>
+    <h3>Pré-inscrição</h3>
+    <form id="preForm" class="grid g2">
+      <div><label>Nome completo *</label><input id="preNome" required placeholder="Seu nome"></div>
+      <div><label>Apelido (como aparece no ranking)</label><input id="preApelido" placeholder="Apelido"></div>
+      <div><label>WhatsApp *</label><input id="preWhats" required inputmode="tel" placeholder="(00) 00000-0000"></div>
+      <div><label>Nível</label><select id="preNivel"><option value="">Selecionar…</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></div>
+      <div style="grid-column:1/-1"><button class="btn" type="submit" style="width:100%">Fazer pré-inscrição</button>
+      <p class="small" style="margin:8px 0 0">Sua vaga fica <b>pendente</b> até o organizador confirmar. Seu WhatsApp não aparece para outros jogadores.</p></div>
+    </form>`;
+  $('preForm').onsubmit = ev => { ev.preventDefault(); preInscricao(e); };
+}
+async function preInscricao(etapa){
+  const nome=$('preNome').value.trim(), apelido=$('preApelido').value.trim()||null, whatsapp=$('preWhats').value.trim(), nivel=$('preNivel').value||null;
+  if(!nome||!whatsapp) return toast('Preencha nome e WhatsApp.', true);
+  try{
+    let { data: found } = await db.from('jogadores').select('id,nome').ilike('nome', nome).limit(1);
+    let jogadorId = found && found[0] ? found[0].id : null;
+    if(!jogadorId){
+      const { data, error } = await db.from('jogadores').insert({nome,apelido,whatsapp,nivel}).select('id').single();
+      if(error) throw error;
+      jogadorId = data.id;
+    }
+    const { error } = await db.from('inscricoes').insert({etapa_id:etapa.id, jogador_id:jogadorId, status:'pendente'});
+    if(error){
+      if(String(error.message||'').includes('duplicate') || error.code==='23505') return toast('Você já está pré-inscrito nesta etapa.', true);
+      throw error;
+    }
+    toast('Pré-inscrição enviada! Aguarde a confirmação do organizador.');
+    await loadPublic(); renderAll();
+  }catch(err){ console.error(err); toast('Não foi possível enviar a pré-inscrição. Tente de novo.', true); }
+}
+
+function renderRanking(){
+  $('monthPick').value = currentMonth;
+  const rank = rankingFor(currentMonth);
+  if(!state.jogadores.length){ $('rankingTable').innerHTML = emptyBox('Ainda não há jogadores cadastrados.'); return; }
+  $('rankingTable').innerHTML = `<table><thead><tr><th>#</th><th>Jogador</th><th>Jogos</th><th>V</th><th>D</th><th>Saldo</th><th style="text-align:right">Pontos</th></tr></thead><tbody>` +
+    rank.map((s,i)=>`<tr class="${i===0&&s.pontos>0?'leader':''}"><td class="pos">${i+1}º</td><td style="font-weight:700">${esc(playerName(s.id))}</td><td>${s.jogos}</td><td>${s.vitorias}</td><td>${s.derrotas}</td><td>${s.saldo>0?'+':''}${s.saldo}</td><td class="pts">${s.pontos}</td></tr>`).join('') + '</tbody></table>';
+}
+
+function renderMyPoints(){
+  const q = $('mySearch').value.trim().toLowerCase();
+  const box = $('myPoints');
+  $('playerNames').innerHTML = state.jogadores.map(p=>`<option value="${esc(p.apelido||p.nome)}">`).join('');
+  const sel=$('mySelect'); const cur=sel.value;
+  sel.innerHTML='<option value="">— selecionar jogador —</option>'+state.jogadores.map(p=>`<option value="${esc(p.apelido||p.nome)}">${esc(p.apelido||p.nome)}</option>`).join('');
+  sel.value=cur;
+  if(!q){ box.innerHTML = state.jogadores.length ? emptyBox('Digite ou selecione seu nome para ver seus pontos.') : emptyBox('Ainda não há jogadores cadastrados.'); return; }
+  const p = state.jogadores.find(x=>(x.apelido||x.nome).toLowerCase()===q) || state.jogadores.find(x=>x.nome.toLowerCase().includes(q)||(x.apelido||'').toLowerCase().includes(q));
+  if(!p){ box.innerHTML = emptyBox('Jogador não encontrado com esse nome.'); return; }
+  const rank = rankingFor(currentMonth);
+  const idx = rank.findIndex(s=>s.id===p.id), me = rank[idx] || {pontos:0,vitorias:0,derrotas:0,jogos:0,saldo:0};
+  const lider = rank[0];
+  const myGames = state.jogos.filter(g=>[g.jogador1_id,g.jogador2_id,g.adversario1_id,g.adversario2_id].includes(p.id) && g.pontos_dupla!=null);
+  const perEtapa = {};
+  myGames.forEach(g=>{ const mine=[g.jogador1_id,g.jogador2_id].includes(p.id)?g.pontos_dupla:g.pontos_adversario; perEtapa[g.etapa_id]=(perEtapa[g.etapa_id]||0)+mine; });
+  const myInsc = state.inscricoes.filter(i=>i.jogador_id===p.id);
+  const myPrizes = state.premios.filter(pr=>pr.jogador_id===p.id);
+  box.innerHTML = `
+    <h3 style="margin-top:0">${esc(p.apelido||p.nome)} <span class="badge">${idx+1}º no mês</span></h3>
+    <div class="grid g3">
+      <div class="stat"><b>${me.pontos}</b><span>pontos no mês</span></div>
+      <div class="stat"><b>${me.vitorias}–${me.derrotas}</b><span>vitórias–derrotas</span></div>
+      <div class="stat"><b>${lider&&lider.id!==p.id?lider.pontos-me.pontos:0}</b><span>pts atrás do líder</span></div>
+    </div>
+    <h3>Pontos por etapa</h3>
+    ${Object.keys(perEtapa).length ? Object.entries(perEtapa).map(([eid,pts])=>`<div class="list-item"><span class="grow">${fmtDate(etapaOf(eid)?.data)}${etapaOf(eid)?.titulo?' · '+esc(etapaOf(eid).titulo):''}</span><b>${pts} pts</b></div>`).join('') : '<p class="small">Nenhum jogo lançado ainda.</p>'}
+    <h3>Minhas inscrições</h3>
+    ${myInsc.length ? myInsc.map(i=>`<div class="list-item"><span class="grow">${fmtDate(etapaOf(i.etapa_id)?.data)}${etapaOf(i.etapa_id)?.titulo?' · '+esc(etapaOf(i.etapa_id).titulo):''}</span><span class="badge ${i.status==='confirmada'?'ok':i.status==='espera'?'warn':i.status==='cancelada'?'bad':''}">${esc(i.status)}</span></div>`).join('') : '<p class="small">Nenhuma inscrição ainda.</p>'}
+    <h3>Histórico de jogos</h3>
+    ${myGames.length ? myGames.map(g=>{ const sideA=[g.jogador1_id,g.jogador2_id].includes(p.id); const partner=sideA?(g.jogador1_id===p.id?g.jogador2_id:g.jogador1_id):(g.adversario1_id===p.id?g.adversario2_id:g.adversario1_id); const opp=sideA?[g.adversario1_id,g.adversario2_id]:[g.jogador1_id,g.jogador2_id]; const mine=sideA?g.pontos_dupla:g.pontos_adversario, theirs=sideA?g.pontos_adversario:g.pontos_dupla;
+      return `<div class="list-item"><span class="grow">com <b>${esc(playerName(partner))}</b> × ${opp.map(id=>esc(playerName(id))).join(' e ')}</span><b>${mine} × ${theirs}</b> <span class="badge ${mine>theirs?'ok':mine<theirs?'bad':''}">${mine>theirs?'vitória':mine<theirs?'derrota':'empate'}</span></div>`; }).join('') : '<p class="small">Nenhum jogo ainda.</p>'}
+    <h3>Prêmios ganhos</h3>
+    ${myPrizes.length ? myPrizes.map(pr=>`<div class="list-item"><span class="grow">${esc(monthName(pr.mes))} · ${pr.posicao}º lugar</span><b>${esc(pr.descricao||'')}</b></div>`).join('') : '<p class="small">Nenhum prêmio ainda — bora pra areia!</p>'}`;
+}
+
+function renderPrizes(){
+  $('prizeSub').textContent = 'Prêmios de ' + monthName(currentMonth) + ' — quem somar mais pontos no mês leva.';
+  const prizes = state.premios.filter(p=>p.mes===currentMonth).sort((a,b)=>a.posicao-b.posicao);
+  const rank = rankingFor(currentMonth).filter(s=>s.pontos>0);
+  if(!prizes.length){ $('prizesNow').innerHTML = emptyBox('Os prêmios deste mês ainda não foram anunciados pelo organizador.'); }
+  else $('prizesNow').innerHTML = prizes.map(pr=>{ const would = pr.jogador_id ? playerName(pr.jogador_id) : (rank[pr.posicao-1] ? playerName(rank[pr.posicao-1].id)+' (hoje)' : '—');
+    return `<div class="list-item"><span class="badge gold">${pr.posicao}º lugar</span><span class="grow"><b>${esc(pr.descricao||'Prêmio')}</b></span><span>${esc(would)}</span></div>`; }).join('');
+  const past = state.premios.filter(p=>p.jogador_id && p.mes!==currentMonth);
+  $('champions').innerHTML = past.length ? past.map(pr=>`<div class="list-item"><span class="grow"><b>${esc(playerName(pr.jogador_id))}</b> · ${esc(monthName(pr.mes))} · ${pr.posicao}º lugar</span><span>${esc(pr.descricao||'')}</span></div>`).join('')
+    : emptyBox('Ainda não há campeões registrados. O primeiro mês está em jogo!');
+}
+/* ================= PAINEL DO ORGANIZADOR ================= */
+async function loadAdmin(){
+  if(!state.session) return;
+  const [j,i] = await Promise.all([
+    db.from('jogadores').select('id,nome,apelido,whatsapp,nivel,ativo').order('nome'),
+    db.from('inscricoes').select('id,etapa_id,jogador_id,status,pago,created_at').order('created_at')
+  ]);
+  state.adminJogadores=j.data||[]; state.adminInscricoes=i.data||[];
+}
+$('loginForm').onsubmit = async ev => {
+  ev.preventDefault();
+  const { data, error } = await db.auth.signInWithPassword({ email:$('loginEmail').value.trim(), password:$('loginPass').value });
+  if(error) return toast('E-mail ou senha incorretos.', true);
+  state.session=data.session; await afterLogin(); toast('Bem-vindo, organizador!');
+};
+async function logout(){ await db.auth.signOut(); state.session=null; $('adminArea').style.display='none'; $('loginCard').style.display='block'; }
+async function afterLogin(){
+  $('loginCard').style.display='none'; $('adminArea').style.display='block';
+  $('adminWho').textContent = state.session.user.email;
+  await loadAdmin(); renderAdmin();
+}
+document.querySelectorAll('#adminTabs button').forEach(b=>b.onclick=()=>{ adminTab=b.dataset.atab;
+  document.querySelectorAll('#adminTabs button').forEach(x=>x.classList.toggle('on',x===b)); renderAdmin(); });
+
+async function refreshAll(){ await loadPublic(); if(state.session) await loadAdmin(); renderAll(); if(state.session) renderAdmin(); }
+function renderAll(){ renderHome(); renderRanking(); renderMyPoints(); renderPrizes(); }
+async function run(fn, okMsg){ try{ const r=await fn(); if(r && r.error) throw r.error; if(okMsg) toast(okMsg); await refreshAll(); }catch(e){ console.error(e); toast('Erro: '+(e.message||'tente de novo'), true); } }
+
+function renderAdmin(){
+  const b=$('adminBody');
+  if(adminTab==='jogadores'){
+    b.innerHTML = `
+    <form id="playerForm" class="grid g2" style="margin-bottom:8px">
+      <input type="hidden" id="pfId">
+      <div><label>Nome *</label><input id="pfNome" required></div>
+      <div><label>Apelido</label><input id="pfApelido"></div>
+      <div><label>WhatsApp</label><input id="pfWhats" inputmode="tel"></div>
+      <div><label>Nível</label><select id="pfNivel"><option value="">Selecionar…</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></div>
+      <div style="grid-column:1/-1" class="row"><button class="btn" type="submit" id="pfSave">Cadastrar jogador</button>
+      <button class="btn ghost" type="button" id="pfCancel" style="display:none">Cancelar edição</button></div>
+    </form>
+    ${state.adminJogadores.length ? state.adminJogadores.map(p=>`
+      <div class="list-item"><span class="grow"><b>${esc(p.apelido||p.nome)}</b> ${p.apelido?`<span class="small">(${esc(p.nome)})</span>`:''}
+      <br><span class="small">${esc(p.whatsapp||'sem WhatsApp')} · ${esc(p.nivel||'sem nível')}${p.ativo?'':' · inativo'}</span></span>
+      <button class="btn ghost sm" onclick="editPlayer('${p.id}')">Editar</button>
+      <button class="btn ghost sm" onclick="togglePlayer('${p.id}',${!p.ativo})">${p.ativo?'Desativar':'Ativar'}</button>
+      <button class="btn danger sm" onclick="deletePlayer('${p.id}')">Excluir</button></div>`).join('')
+      : emptyBox('Nenhum jogador cadastrado ainda.')}`;
+    $('playerForm').onsubmit = ev => { ev.preventDefault();
+      const payload={nome:$('pfNome').value.trim(),apelido:$('pfApelido').value.trim()||null,whatsapp:$('pfWhats').value.trim()||null,nivel:$('pfNivel').value||null};
+      const id=$('pfId').value;
+      run(()=> id ? db.from('jogadores').update(payload).eq('id',id) : db.from('jogadores').insert(payload), id?'Jogador atualizado.':'Jogador cadastrado.');
+    };
+    $('pfCancel').onclick=()=>renderAdmin();
+  }
+  if(adminTab==='etapas'){
+    b.innerHTML = `
+    <form id="etapaForm" class="grid g2" style="margin-bottom:8px">
+      <input type="hidden" id="efId">
+      <div><label>Data *</label><input type="date" id="efData" required></div>
+      <div><label>Título</label><input id="efTitulo" placeholder="Ex.: Etapa de sábado"></div>
+      <div><label>Vagas</label><input type="number" id="efVagas" min="4" value="16"></div>
+      <div><label>Valor (R$)</label><input type="number" id="efValor" min="0" step="0.01" value="0"></div>
+      <div><label>Status</label><select id="efStatus"><option value="aberta">Aberta (pré-inscrição)</option><option value="fechada">Fechada</option><option value="realizada">Realizada</option><option value="cancelada">Cancelada</option></select></div>
+      <div style="align-self:end" class="row"><button class="btn" type="submit">Salvar etapa</button>
+      <button class="btn ghost" type="button" id="efCancel" style="display:none">Cancelar</button></div>
+    </form>
+    ${state.etapas.length ? [...state.etapas].sort((a,c)=>String(c.data).localeCompare(String(a.data))).map(e=>{
+      const n=state.adminInscricoes.filter(i=>i.etapa_id===e.id&&i.status!=='cancelada').length;
+      return `<div class="list-item"><span class="grow"><b>${fmtDate(e.data)}</b>${e.titulo?' · '+esc(e.titulo):''}
+      <br><span class="small">${n}/${e.vagas} inscritos · ${money(e.valor)}</span></span>
+      <span class="badge ${e.status==='aberta'?'ok':e.status==='cancelada'?'bad':'warn'}">${esc(e.status)}</span>
+      <button class="btn ghost sm" onclick="editEtapa('${e.id}')">Editar</button>
+      <button class="btn danger sm" onclick="deleteEtapa('${e.id}')">Excluir</button></div>`;}).join('')
+      : emptyBox('Nenhuma etapa agendada. Crie a primeira acima.')}`;
+    $('etapaForm').onsubmit = ev => { ev.preventDefault();
+      const payload={data:$('efData').value,titulo:$('efTitulo').value.trim()||null,vagas:Number($('efVagas').value)||16,valor:Number($('efValor').value)||0,status:$('efStatus').value};
+      const id=$('efId').value;
+      run(()=> id ? db.from('etapas').update(payload).eq('id',id) : db.from('etapas').insert(payload), 'Etapa salva.');
+    };
+    $('efCancel').onclick=()=>renderAdmin();
+  }
+  if(adminTab==='inscricoes' || adminTab==='jogos'){
+    if(!adminEtapaId && state.etapas.length) adminEtapaId = (nextEtapa()||state.etapas[state.etapas.length-1]).id;
+    const sel = `<div style="max-width:420px;margin-bottom:10px"><label>Etapa</label>
+      <select onchange="adminEtapaId=this.value;renderAdmin()">
+      ${[...state.etapas].sort((a,c)=>String(c.data).localeCompare(String(a.data))).map(e=>`<option value="${e.id}" ${e.id===adminEtapaId?'selected':''}>${fmtDate(e.data)}${e.titulo?' · '+esc(e.titulo):''} (${esc(e.status)})</option>`).join('')}
+      </select></div>`;
+    if(!state.etapas.length){ b.innerHTML = emptyBox('Crie uma etapa primeiro, na aba Etapas.'); return; }
+    if(adminTab==='inscricoes'){
+      const list = state.adminInscricoes.filter(i=>i.etapa_id===adminEtapaId);
+      const conf = list.filter(i=>i.status==='confirmada').length;
+      b.innerHTML = sel + `<p class="sub">${conf} confirmados · ${list.filter(i=>i.status==='pendente').length} pendentes · ${list.filter(i=>i.status==='espera').length} na espera</p>` +
+      `<form id="addInsc" class="row" style="margin-bottom:8px"><select id="addInscPlayer" class="grow">
+        <option value="">— adicionar jogador manualmente —</option>
+        ${state.adminJogadores.filter(p=>p.ativo && !list.some(i=>i.jogador_id===p.id)).map(p=>`<option value="${p.id}">${esc(p.apelido||p.nome)}</option>`).join('')}
+        </select><button class="btn sec" type="submit">Adicionar</button></form>` +
+      (list.length ? list.map(i=>{ const p=state.adminJogadores.find(x=>x.id===i.jogador_id);
+        return `<div class="list-item"><span class="grow"><b>${esc(p?(p.apelido||p.nome):'Jogador')}</b>
+        <br><span class="small">${esc(p?.whatsapp||'')}</span></span>
+        <span class="badge ${i.status==='confirmada'?'ok':i.status==='espera'?'warn':i.status==='cancelada'?'bad':''}">${esc(i.status)}</span>
+        <button class="btn ${i.pago?'ok':'ghost'} sm" onclick="togglePago('${i.id}',${!i.pago})">${i.pago?'Pago ✓':'Marcar pago'}</button>
+        ${i.status!=='confirmada'?`<button class="btn ok sm" onclick="setInsc('${i.id}','confirmada')">Confirmar</button>`:''}
+        ${i.status!=='espera'?`<button class="btn ghost sm" onclick="setInsc('${i.id}','espera')">Espera</button>`:''}
+        ${i.status!=='cancelada'?`<button class="btn danger sm" onclick="setInsc('${i.id}','cancelada')">Cancelar</button>`:''}
+        </div>`;}).join('') : emptyBox('Nenhuma inscrição nesta etapa ainda.'));
+      $('addInsc').onsubmit = ev => { ev.preventDefault(); const pid=$('addInscPlayer').value; if(!pid) return;
+        run(()=>db.from('inscricoes').insert({etapa_id:adminEtapaId,jogador_id:pid,status:'confirmada'}),'Jogador adicionado e confirmado.'); };
+    } else {
+      const confirmed = state.adminInscricoes.filter(i=>i.etapa_id===adminEtapaId && i.status==='confirmada').map(i=>i.jogador_id);
+      const games = state.jogos.filter(g=>g.etapa_id===adminEtapaId);
+      b.innerHTML = sel + `
+        <p class="sub">${confirmed.length} jogadores confirmados. A geração monta o <b>todos contra todos</b>: cada um faz dupla com cada um, uma vez.</p>
+        <div class="row" style="flex-wrap:wrap;margin-bottom:8px">
+          <button class="btn" onclick="generateGames()" ${confirmed.length<4?'disabled':''}>Gerar jogos (todos contra todos)</button>
+          ${games.length?`<button class="btn danger" onclick="deleteGames()">Apagar jogos desta etapa</button>`:''}
+        </div>
+        ${confirmed.length<4?emptyBox('Confirme pelo menos 4 jogadores na aba Inscrições para gerar os jogos.'):''}
+        ${games.length ? games.map((g,idx)=>`
+          <div class="game"><div class="small" style="margin-bottom:6px">Jogo ${idx+1}</div>
+          <div class="vs"><span class="team">${esc(playerName(g.jogador1_id))} e ${esc(playerName(g.jogador2_id))}</span>
+          <span class="score"><input type="number" min="0" id="gs1-${g.id}" value="${g.pontos_dupla??''}" placeholder="0"><b>×</b>
+          <input type="number" min="0" id="gs2-${g.id}" value="${g.pontos_adversario??''}" placeholder="0"></span>
+          <span class="team r">${esc(playerName(g.adversario1_id))} e ${esc(playerName(g.adversario2_id))}</span></div>
+          <div class="row" style="margin-top:8px"><button class="btn sec sm" onclick="saveScore('${g.id}')">Salvar placar</button>
+          ${g.pontos_dupla!=null?'<span class="badge ok">lançado</span>':''}</div></div>`).join('')
+          : (confirmed.length>=4?emptyBox('Nenhum jogo gerado ainda para esta etapa.'):'')}`;
+    }
+  }
+  if(adminTab==='premios'){
+    b.innerHTML = `
+    <form id="prizeForm" class="grid g2" style="margin-bottom:8px">
+      <input type="hidden" id="prId">
+      <div><label>Mês *</label><input type="month" id="prMes" required value="${currentMonth}"></div>
+      <div><label>Posição *</label><input type="number" id="prPos" min="1" value="1" required></div>
+      <div><label>Descrição do prêmio</label><input id="prDesc" placeholder="Ex.: Troféu + R$ 100"></div>
+      <div><label>Vencedor (fechar o mês)</label><select id="prJogador"><option value="">— ainda em disputa —</option>
+        ${state.adminJogadores.map(p=>`<option value="${p.id}">${esc(p.apelido||p.nome)}</option>`).join('')}</select></div>
+      <div style="grid-column:1/-1" class="row"><button class="btn" type="submit">Salvar prêmio</button>
+      <button class="btn ghost" type="button" id="prCancel" style="display:none">Cancelar</button></div>
+    </form>
+    ${state.premios.length ? state.premios.map(pr=>`
+      <div class="list-item"><span class="badge gold">${pr.posicao}º</span>
+      <span class="grow"><b>${esc(pr.descricao||'Prêmio')}</b><br><span class="small">${esc(monthName(pr.mes))}${pr.jogador_id?' · vencedor: '+esc(playerName(pr.jogador_id)):' · em disputa'}</span></span>
+      <button class="btn ghost sm" onclick="editPrize('${pr.id}')">Editar</button>
+      <button class="btn danger sm" onclick="deletePrize('${pr.id}')">Excluir</button></div>`).join('')
+      : emptyBox('Nenhum prêmio cadastrado. Anuncie o prêmio do mês acima.')}`;
+    $('prizeForm').onsubmit = ev => { ev.preventDefault();
+      const payload={mes:$('prMes').value,posicao:Number($('prPos').value)||1,descricao:$('prDesc').value.trim()||null,jogador_id:$('prJogador').value||null};
+      const id=$('prId').value;
+      run(()=> id ? db.from('premios').update(payload).eq('id',id) : db.from('premios').insert(payload), 'Prêmio salvo.');
+    };
+    $('prCancel').onclick=()=>renderAdmin();
+  }
+}
+/* ações do painel */
+function editPlayer(id){ const p=state.adminJogadores.find(x=>x.id===id); if(!p)return;
+  $('pfId').value=p.id;$('pfNome').value=p.nome;$('pfApelido').value=p.apelido||'';$('pfWhats').value=p.whatsapp||'';$('pfNivel').value=p.nivel||'';
+  $('pfSave').textContent='Salvar alterações';$('pfCancel').style.display='inline-block';window.scrollTo({top:0,behavior:'smooth'}); }
+function togglePlayer(id,ativo){ run(()=>db.from('jogadores').update({ativo}).eq('id',id), ativo?'Jogador ativado.':'Jogador desativado.'); }
+function deletePlayer(id){ if(confirm('Excluir este jogador? Inscrições dele também saem.')) run(()=>db.from('jogadores').delete().eq('id',id),'Jogador excluído.'); }
+function editEtapa(id){ const e=etapaOf(id); if(!e)return;
+  $('efId').value=e.id;$('efData').value=String(e.data).slice(0,10);$('efTitulo').value=e.titulo||'';$('efVagas').value=e.vagas;$('efValor').value=e.valor;$('efStatus').value=e.status;
+  $('efCancel').style.display='inline-block';window.scrollTo({top:0,behavior:'smooth'}); }
+function deleteEtapa(id){ if(confirm('Excluir esta etapa e seus jogos/inscrições?')) run(()=>db.from('etapas').delete().eq('id',id),'Etapa excluída.'); }
+function setInsc(id,status){ run(()=>db.from('inscricoes').update({status}).eq('id',id),'Inscrição: '+status+'.'); }
+function togglePago(id,pago){ run(()=>db.from('inscricoes').update({pago}).eq('id',id), pago?'Pagamento marcado.':'Pagamento desmarcado.'); }
+function editPrize(id){ const pr=state.premios.find(x=>x.id===id); if(!pr)return;
+  $('prId').value=pr.id;$('prMes').value=pr.mes;$('prPos').value=pr.posicao;$('prDesc').value=pr.descricao||'';$('prJogador').value=pr.jogador_id||'';
+  $('prCancel').style.display='inline-block';window.scrollTo({top:0,behavior:'smooth'}); }
+function deletePrize(id){ if(confirm('Excluir este prêmio?')) run(()=>db.from('premios').delete().eq('id',id),'Prêmio excluído.'); }
+function saveScore(id){
+  const a=$('gs1-'+id).value, b=$('gs2-'+id).value;
+  if(a===''||b==='') return toast('Preencha os dois placares.', true);
+  run(()=>db.from('jogos').update({pontos_dupla:Number(a),pontos_adversario:Number(b)}).eq('id',id),'Placar lançado — ranking atualizado.');
+}
+function deleteGames(){ if(confirm('Apagar todos os jogos (e placares) desta etapa?')) run(()=>db.from('jogos').delete().eq('etapa_id',adminEtapaId),'Jogos apagados.'); }
+
+/* todos contra todos: método do círculo — cada um faz dupla com cada um uma vez */
+function roundRobinPairs(players){
+  const arr=[...players]; if(arr.length%2) arr.push(null);
+  const n=arr.length, rounds=[];
+  let ring=arr.slice();
+  for(let r=0;r<n-1;r++){
+    const pairs=[];
+    for(let i=0;i<n/2;i++){ const a=ring[i], b=ring[n-1-i]; if(a&&b) pairs.push([a,b]); }
+    rounds.push(pairs);
+    ring=[ring[0], ring[n-1], ...ring.slice(1,n-1)];
+  }
+  return rounds;
+}
+async function generateGames(){
+  const confirmed = state.adminInscricoes.filter(i=>i.etapa_id===adminEtapaId && i.status==='confirmada').map(i=>i.jogador_id);
+  if(confirmed.length<4) return toast('Confirme pelo menos 4 jogadores.', true);
+  const existing = state.jogos.filter(g=>g.etapa_id===adminEtapaId);
+  if(existing.length && !confirm('Já existem '+existing.length+' jogos nesta etapa. Apagar e gerar de novo? (placares serão perdidos)')) return;
+  const rows=[];
+  for(const pairs of roundRobinPairs(confirmed)){
+    for(let i=0;i+1<pairs.length;i+=2){
+      rows.push({etapa_id:adminEtapaId,jogador1_id:pairs[i][0],jogador2_id:pairs[i][1],adversario1_id:pairs[i+1][0],adversario2_id:pairs[i+1][1]});
+    }
+  }
+  await run(async()=>{
+    if(existing.length){ const d=await db.from('jogos').delete().eq('etapa_id',adminEtapaId); if(d.error) return d; }
+    return db.from('jogos').insert(rows);
+  }, rows.length+' jogos gerados — todos contra todos!');
+}
+
+/* ================= início ================= */
+(async()=>{
+  $('monthPick').value=currentMonth;
+  await loadPublic(); renderAll();
+  const { data } = await db.auth.getSession();
+  if(data.session){ state.session=data.session; await afterLogin(); }
+})();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall=e; $('installBtn').style.display='block'; });
+$('installBtn').onclick=async()=>{ if(!deferredInstall) return; deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall=null; $('installBtn').style.display='none'; };
+</script>
+</body>
+</html>
